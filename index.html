@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Image Studio</title>
+<style>
+body {
+  margin: 0;
+  padding: 25px 16px;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+.container {
+  max-width: 500px;
+  margin: auto;
+}
+h1 { color: #8ab4ff; }
+textarea {
+  width: 100%;
+  height: 110px;
+  box-sizing: border-box;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #3978ed;
+  color: white;
+  font-size: 17px;
+}
+#result {
+  margin-top: 20px;
+  padding: 25px;
+  background: #263449;
+  border-radius: 12px;
+  text-align: center;
+  min-height: 100px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>✦ AI Image Studio</h1>
+  <p>Create images from your imagination.</p>
+
+  <textarea id="prompt"
+    placeholder="Describe your image here..."></textarea>
+
+  <button onclick="generateImage()">
+    Generate Image
+  </button>
+
+  <div id="result">
+    Your image will appear here.
+  </div>
+</div>
+
+<script>
+function generateImage() {
+  const prompt = document.getElementById("prompt").value.trim();
+
+  if (!prompt) {
+    alert("Please enter an image description!");
+    return;
+  }
+
+  document.getElementById("result").innerText =
+    "Your AI image generator is ready for connection! Prompt: " + prompt;
+}
+</script>
+</body>
+</html>
